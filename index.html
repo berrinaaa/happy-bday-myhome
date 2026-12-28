@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy 18, Bellina</title>
+  <!-- Google Fonts: Fredoka (lebih tipis dari Lilita One), Bodoni Moda Italic, Allura, Nunito Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&family=Gloock&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,600&family=Fredoka:wght@400;500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+  <!-- Tone.js untuk Sound Effects realistis (coretan kertas, tiupan lilin, dll) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Musik Latar dari file lokal (satu folder dengan index.html) -->
+  <audio id="bg-music" src="lagu.mp3" loop preload="auto"></audio>
+
+  <!-- Ornamen Latar Belakang Global (Subtle & Pastel) -->
+  <div class="bg-ornaments" aria-hidden="true">
+    <span class="ornament dot o1"></span>
+    <span class="ornament star o2">✦</span>
+    <span class="ornament dot o3"></span>
+    <span class="ornament heart o4">♡</span>
+    <span class="ornament star o5">✧</span>
+    <span class="ornament dot o6"></span>
+    <span class="ornament star o7">✦</span>
+    <span class="ornament heart o8">♡</span>
+    <span class="ornament dot o9"></span>
+    <span class="ornament star o10">✧</span>
+  </div>
+
+  <!-- Tombol Mute/Unmute Global -->
+  <button id="audio-toggle" class="audio-btn" aria-label="Toggle Sound" title="Suara / Musik">
+    <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <!-- Container Utama -->
+  <main id="app">
+
+    <!-- ==================== SCENE 01: THE LITTLE GIFT ==================== -->
+    <section id="scene-1" class="scene active">
+      <div class="gift-stage">
+        <div class="gift-sparkles" id="gift-sparkles"></div>
+        
+        <div class="gift-wrapper" id="gift-wrapper">
+          <div class="gift-glow"></div>
+
+          <!-- Tutup Kotak -->
+          <div class="gift-lid" id="gift-lid">
+            <div class="lid-top"></div>
+            <div class="lid-ribbon-v"></div>
+            <!-- Simpul Pita (Bow) Lebih Realistis -->
+            <div class="gift-bow" id="gift-bow">
+              <div class="bow-loop back-left"></div>
+              <div class="bow-loop back-right"></div>
+              <div class="bow-loop left"></div>
+              <div class="bow-loop right"></div>
+              <div class="bow-tail left"></div>
+              <div class="bow-tail right"></div>
+              <div class="bow-knot"></div>
+            </div>
+          </div>
+
+          <!-- Badan Kotak -->
+          <div class="gift-box">
+            <div class="box-ribbon-v"></div>
+            <div class="box-shadow-inner"></div>
+          </div>
+
+          <!-- Ujung Pita yang Bisa Ditarik -->
+          <div class="pull-ribbon-container" id="pull-ribbon" role="button" aria-label="Pull the ribbon">
+            <div class="pull-ribbon-strip">
+              <div class="ribbon-notch"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="hint-text" id="gift-hint">Pull the ribbon ↓</p>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 02: HAPPY 18, BELLINA ==================== -->
+    <section id="scene-2" class="scene">
+      <div class="calendar-stage">
+        <div class="title-block">
+          <h1 class="dual-title">
+            <span class="font-playful color-berry">Happy</span>
+            <span class="font-serif color-cocoa">18</span>
+          </h1>
+          <div class="font-script color-berry name-accent">Bellina</div>
+        </div>
+
+        <div class="calendar-card" id="calendar-card">
+          <div class="calendar-header">
+            <span class="cal-month font-playful color-cocoa">MARCH</span>
+            <span class="cal-year font-serif color-berry">2027</span>
+          </div>
+          <div class="calendar-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="calendar-grid" id="calendar-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 03: GACHAPON ==================== -->
+    <section id="scene-3" class="scene">
+      <div class="gacha-stage">
+        <div class="title-block gacha-title">
+          <h2 class="dual-title small-title">
+            <span class="font-playful color-berry">A Little Gachapon</span>
+            <span class="font-serif color-cocoa">Collection</span>
+          </h2>
+        </div>
+
+        <!-- Indikator 5 Titik Kejutan -->
+        <div class="gacha-dots" id="gacha-dots">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+
+        <!-- Mesin Gachapon Mini -->
+        <div class="gacha-machine" id="gacha-machine">
+          <div class="gacha-sparkles" id="gacha-sparkles"></div>
+          <div class="gacha-cap"></div>
+          
+          <div class="gacha-dome" id="gacha-dome">
+            <div class="dome-reflection"></div>
+            <div class="dome-capsules" id="dome-capsules"></div>
+          </div>
+
+          <div class="gacha-body">
+            <button id="gacha-btn" class="gacha-knob-btn" aria-label="Tekan untuk memutar gachapon">
+              <div class="knob-inner"></div>
+            </button>
+            <div class="gacha-slot">
+              <div class="slot-flap"></div>
+            </div>
+          </div>
+
+          <div class="gacha-base"></div>
+
+          <div class="dispensed-capsule hidden" id="dispensed-capsule">
+            <div class="cap-half top"></div>
+            <div class="cap-half bottom"></div>
+          </div>
+        </div>
+
+        <p class="hint-text" id="gacha-hint">Tap the knob</p>
+
+        <!-- Overlay Membuka Kapsul & Kertas Pesan -->
+        <div class="capsule-overlay hidden" id="capsule-overlay">
+          <div class="capsule-open-anim" id="capsule-open-anim">
+            <div class="open-shell left" id="shell-left"></div>
+            <div class="open-shell right" id="shell-right"></div>
+            <div class="paper-note" id="paper-note">
+              <div class="paper-tag" id="paper-tag">Surprise #1</div>
+              <p class="paper-text" id="paper-text"></p>
+              <button class="paper-close-btn" id="paper-close-btn">Keep it</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 04: OUR LITTLE MEMORIES ==================== -->
+    <section id="scene-4" class="scene scrollable-scene">
+      <div class="gallery-container">
+        <div class="title-block gallery-title">
+          <h2 class="dual-title small-title">
+            <span class="font-playful color-berry">Our Little</span>
+            <span class="font-serif color-cocoa">Memories</span>
+          </h2>
+        </div>
+
+        <div class="polaroid-track" id="polaroid-track"></div>
+
+        <div class="gallery-footer">
+          <button id="to-wish-btn" class="sticker-btn">
+            <span>Let's Make a Wish</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lightbox Polaroid Utuh (Foto + Bingkai + Little Notes) -->
+      <div class="lightbox hidden" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Tutup foto">&times;</button>
+        <div class="lightbox-polaroid">
+          <div class="lightbox-photo-wrap">
+            <img id="lightbox-img" src="" alt="Memory">
+          </div>
+          <p id="lightbox-caption" class="polaroid-caption"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 05: MAKE A WISH ==================== -->
+    <section id="scene-5" class="scene">
+      <div class="cake-stage">
+        <div class="title-block">
+          <h2 class="dual-title small-title">
+            <span class="font-playful color-berry">Make a</span>
+            <span class="font-serif color-cocoa">Wish</span>
+          </h2>
+        </div>
+
+        <div class="cake-wrapper" id="cake-wrapper">
+          <div class="confetti-container" id="confetti-container"></div>
+          
+          <div class="candles-row">
+            <div class="candle">
+              <div class="smoke"></div>
+              <div class="flame"></div>
+              <div class="wick"></div>
+              <div class="candle-body"></div>
+            </div>
+            <div class="candle center-candle">
+              <div class="smoke"></div>
+              <div class="flame"></div>
+              <div class="wick"></div>
+              <div class="candle-body"></div>
+            </div>
+            <div class="candle">
+              <div class="smoke"></div>
+              <div class="flame"></div>
+              <div class="wick"></div>
+              <div class="candle-body"></div>
+            </div>
+          </div>
+
+          <div class="cake-tier tier-1">
+            <div class="frosting-drip"></div>
+            <div class="sprinkle star s1"></div>
+            <div class="sprinkle dot s2"></div>
+            <div class="sprinkle dot s3"></div>
+          </div>
+
+          <div class="cake-tier tier-2">
+            <div class="frosting-drip"></div>
+            <div class="sprinkle dot s4"></div>
+            <div class="sprinkle star s5"></div>
+            <div class="sprinkle dot s6"></div>
+            <div class="sprinkle dot s7"></div>
+          </div>
+
+          <div class="cake-tier tier-3">
+            <div class="frosting-drip"></div>
+            <div class="sprinkle dot s8"></div>
+            <div class="sprinkle star s9"></div>
+            <div class="sprinkle dot s10"></div>
+            <div class="sprinkle star s11"></div>
+          </div>
+
+          <div class="cake-plate"></div>
+        </div>
+
+        <button id="blow-btn" class="primary-pill-btn">Blow the Candles</button>
+
+        <div class="popup-overlay hidden" id="letter-popup">
+          <div class="popup-card">
+            <div class="popup-icon">💌</div>
+            <h3 class="font-playful color-berry popup-title">You Have a Letter</h3>
+            <p class="popup-desc">Ada sedikit pesan kecil yang ditulis khusus untuk hari spesialmu.</p>
+            <button id="open-letter-btn" class="primary-pill-btn small-btn">Open Your Letter</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 06: A LETTER JUST FOR YOU ==================== -->
+    <section id="scene-6" class="scene scrollable-scene">
+      <div class="letter-stage">
+        <div class="letter-paper" id="letter-paper">
+          <div class="letter-header">
+            <h2 class="dual-title small-title">
+              <span class="font-playful color-berry">A Letter</span>
+              <span class="font-serif color-cocoa">Just for You</span>
+            </h2>
+          </div>
+
+          <div class="letter-content">
+            <p class="letter-greeting font-script color-berry">Dear Bellina,</p>
+            
+              <p>Happy 18th birthday! It feels like time flew by so fast, and today you are officially opening a new chapter in your life.</p>
+            
+              <p>Thank you for being such a warm, cheerful person who always brings good energy to the people around you. May this new age fill every step you take with ease, good health, and little things that make you smile for no reason.</p>
+            
+              <p>Don't forget to stay proud of yourself, no matter how small the progress you've made. You deserve so much happiness, dreams coming true, and sweet memories you'll always want to look back on.</p>
+            
+              <p>Enjoy your special day today. May this year be one of your very best!</p>
+            <div class="letter-sign">
+              <p>With lots of warmth,</p>
+              <p class="font-script color-berry sign-name">Lucien</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
