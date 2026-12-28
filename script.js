@@ -2,42 +2,42 @@
    KONFIGURASI UTAMA (MUDAH DIEDIT)
    ========================================================= */
 const CONFIG = {
-  calendarYear: 2027,
-  calendarMonthIndex: 2, // 2 = March
-  specialDay: 6,
+  calendarYear: 2026,
+  calendarMonthIndex: 11, // 2 = March
+  specialDay: 29,
 
   gachaponMessages: [
-    "May turning 18 surround you with all the little things that make you feel truly loved.",
+    "May turning 26 surround you with all the little things that make you feel truly loved.",
     "Thank you for always being such a good listener and bringing laughter to tiring days.",
     "Don't be afraid to try new things. You are much stronger and more capable than you often think.",
     "May every dream you quietly keep in your prayers come true one by one at the best time.",
-    "Stay the warm, cheerful, and genuine Bellina you are. Happy birthday!"
+    "Stay the warm, cheerful, and genuine Alexander you are. Happy birthday!"
   ],
 
   memories: [
     {
-      src: "assets/image/1.jfif",
-      caption: 'The <span class="script-word">sweetest</span> smile on a calm afternoon.',
+      src: "assets/image/1.JPG",
+      caption: 'Always my <span class="script-word">favorite</span> person to look at.',
       rotate: "-3deg"
     },
     {
-      src: "assets/image/2.jfif",
-      caption: 'Chasing coffee & endless long conversations.',
+      src: "assets/image/2.PNG",
+      caption: 'Every game feels ten times better playing with you.',
       rotate: "2.5deg"
     },
     {
-      src: "assets/image/3.jfif",
-      caption: 'Carefree laughter that always makes everything feel <span class="script-word">warm</span>.',
+      src: "assets/image/3.JPG",
+      caption: 'A little bouquet of roses just for my<span class="script-word">favorite person</span>.',
       rotate: "-2deg"
     },
     {
-      src: "assets/image/4.jfif",
-      caption: 'Little steps toward big dreams.',
+      src: "assets/image/4.JPG",
+      caption: 'Still can’t get over how adorable you look right here.',
       rotate: "3deg"
     },
     {
-      src: "assets/image/5.jfif",
-      caption: 'One more <span class="script-word">favorite</span> memory to keep.',
+      src: "assets/image/5.PNG",
+      caption: '<span class="script-word">Nine hours</span> on the phone and it still feels too short.',
       rotate: "-2.5deg"
     }
   ]
